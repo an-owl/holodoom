@@ -11,83 +11,83 @@ LDFLAGS=-L/usr/X11R6/lib
 LIBS=-lXext -lX11 -lnsl -lm
 
 # subdirectory for objects
-O=linux
+BUILD_DIR=build
 
 # not too sophisticated dependency
 OBJS=				\
-		$(O)/doomdef.o		\
-		$(O)/doomstat.o		\
-		$(O)/dstrings.o		\
-		$(O)/i_system.o		\
-		$(O)/i_sound.o		\
-		$(O)/i_video.o		\
-		$(O)/i_net.o			\
-		$(O)/tables.o			\
-		$(O)/f_finale.o		\
-		$(O)/f_wipe.o 		\
-		$(O)/d_main.o			\
-		$(O)/d_net.o			\
-		$(O)/d_items.o		\
-		$(O)/g_game.o			\
-		$(O)/m_menu.o			\
-		$(O)/m_misc.o			\
-		$(O)/m_argv.o  		\
-		$(O)/m_bbox.o			\
-		$(O)/m_fixed.o		\
-		$(O)/m_swap.o			\
-		$(O)/m_cheat.o		\
-		$(O)/m_random.o		\
-		$(O)/am_map.o			\
-		$(O)/p_ceilng.o		\
-		$(O)/p_doors.o		\
-		$(O)/p_enemy.o		\
-		$(O)/p_floor.o		\
-		$(O)/p_inter.o		\
-		$(O)/p_lights.o		\
-		$(O)/p_map.o			\
-		$(O)/p_maputl.o		\
-		$(O)/p_plats.o		\
-		$(O)/p_pspr.o			\
-		$(O)/p_setup.o		\
-		$(O)/p_sight.o		\
-		$(O)/p_spec.o			\
-		$(O)/p_switch.o		\
-		$(O)/p_mobj.o			\
-		$(O)/p_telept.o		\
-		$(O)/p_tick.o			\
-		$(O)/p_saveg.o		\
-		$(O)/p_user.o			\
-		$(O)/r_bsp.o			\
-		$(O)/r_data.o			\
-		$(O)/r_draw.o			\
-		$(O)/r_main.o			\
-		$(O)/r_plane.o		\
-		$(O)/r_segs.o			\
-		$(O)/r_sky.o			\
-		$(O)/r_things.o		\
-		$(O)/w_wad.o			\
-		$(O)/wi_stuff.o		\
-		$(O)/v_video.o		\
-		$(O)/st_lib.o			\
-		$(O)/st_stuff.o		\
-		$(O)/hu_stuff.o		\
-		$(O)/hu_lib.o			\
-		$(O)/s_sound.o		\
-		$(O)/z_zone.o			\
-		$(O)/info.o				\
-		$(O)/sounds.o
+		$(BUILD_DIR)/doomdef.o		\
+		$(BUILD_DIR)/doomstat.o		\
+		$(BUILD_DIR)/dstrings.o		\
+		$(BUILD_DIR)/i_system.o		\
+		$(BUILD_DIR)/i_sound.o		\
+		$(BUILD_DIR)/i_video.o		\
+		$(BUILD_DIR)/i_net.o			\
+		$(BUILD_DIR)/tables.o			\
+		$(BUILD_DIR)/f_finale.o		\
+		$(BUILD_DIR)/f_wipe.o 		\
+		$(BUILD_DIR)/d_main.o			\
+		$(BUILD_DIR)/d_net.o			\
+		$(BUILD_DIR)/d_items.o		\
+		$(BUILD_DIR)/g_game.o			\
+		$(BUILD_DIR)/m_menu.o			\
+		$(BUILD_DIR)/m_misc.o			\
+		$(BUILD_DIR)/m_argv.o  		\
+		$(BUILD_DIR)/m_bbox.o			\
+		$(BUILD_DIR)/m_fixed.o		\
+		$(BUILD_DIR)/m_swap.o			\
+		$(BUILD_DIR)/m_cheat.o		\
+		$(BUILD_DIR)/m_random.o		\
+		$(BUILD_DIR)/am_map.o			\
+		$(BUILD_DIR)/p_ceilng.o		\
+		$(BUILD_DIR)/p_doors.o		\
+		$(BUILD_DIR)/p_enemy.o		\
+		$(BUILD_DIR)/p_floor.o		\
+		$(BUILD_DIR)/p_inter.o		\
+		$(BUILD_DIR)/p_lights.o		\
+		$(BUILD_DIR)/p_map.o			\
+		$(BUILD_DIR)/p_maputl.o		\
+		$(BUILD_DIR)/p_plats.o		\
+		$(BUILD_DIR)/p_pspr.o			\
+		$(BUILD_DIR)/p_setup.o		\
+		$(BUILD_DIR)/p_sight.o		\
+		$(BUILD_DIR)/p_spec.o			\
+		$(BUILD_DIR)/p_switch.o		\
+		$(BUILD_DIR)/p_mobj.o			\
+		$(BUILD_DIR)/p_telept.o		\
+		$(BUILD_DIR)/p_tick.o			\
+		$(BUILD_DIR)/p_saveg.o		\
+		$(BUILD_DIR)/p_user.o			\
+		$(BUILD_DIR)/r_bsp.o			\
+		$(BUILD_DIR)/r_data.o			\
+		$(BUILD_DIR)/r_draw.o			\
+		$(BUILD_DIR)/r_main.o			\
+		$(BUILD_DIR)/r_plane.o		\
+		$(BUILD_DIR)/r_segs.o			\
+		$(BUILD_DIR)/r_sky.o			\
+		$(BUILD_DIR)/r_things.o		\
+		$(BUILD_DIR)/w_wad.o			\
+		$(BUILD_DIR)/wi_stuff.o		\
+		$(BUILD_DIR)/v_video.o		\
+		$(BUILD_DIR)/st_lib.o			\
+		$(BUILD_DIR)/st_stuff.o		\
+		$(BUILD_DIR)/hu_stuff.o		\
+		$(BUILD_DIR)/hu_lib.o			\
+		$(BUILD_DIR)/s_sound.o		\
+		$(BUILD_DIR)/z_zone.o			\
+		$(BUILD_DIR)/info.o				\
+		$(BUILD_DIR)/sounds.o
 
-all:	 $(O)/linuxxdoom
+all:	 $(BUILD_DIR)/linuxxdoom
 
 clean:
 	rm -f *.o *~ *.flc
-	rm -f linux/*
+	rm -f $(BUILD_DIR)/*
 
-$(O)/linuxxdoom:	$(OBJS) $(O)/i_main.o
-	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(O)/i_main.o \
-	-o $(O)/linuxxdoom $(LIBS)
+$(BUILD_DIR)/linuxxdoom:	$(OBJS) $(BUILD_DIR)/i_main.o
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(BUILD_DIR)/i_main.o \
+	-o $(BUILD_DIR)/linuxxdoom $(LIBS)
 
-$(O)/%.o:	%.c
+$(BUILD_DIR)/%.o:	%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 #############################################################
