@@ -22,6 +22,7 @@
 //
 //-----------------------------------------------------------------------------
 
+#include <errno.h>
 static const char
 rcsid[] = "$Id: i_unix.c,v 1.5 1997/02/03 22:45:10 b1 Exp $";
 
@@ -157,20 +158,14 @@ int*		channelrightvol_lookup[NUM_CHANNELS];
 //
 // Safe ioctl, convenience.
 //
-void
-myioctl
-( int	fd,
-  int	command,
-  int*	arg )
-{   
-    int		rc;
-    extern int	errno;
+void myioctl(int fd, int command, int* arg ) {
+    int	rc;
     
     rc = ioctl(fd, command, arg);  
     if (rc < 0)
     {
 	fprintf(stderr, "ioctl(dsp,%d,arg) failed\n", command);
-	fprintf(stderr, "errno=%d\n", errno);
+	fprintf(stderr, "err=%d\n", errno);
 	exit(-1);
     }
 }
