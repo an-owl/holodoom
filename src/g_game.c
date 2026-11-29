@@ -1586,12 +1586,11 @@ void G_DoPlayDemo (void)
     int             i, episode, map; 
 	 
     gameaction = ga_nothing; 
-    demobuffer = demo_p = W_CacheLumpName (defdemoname, PU_STATIC); 
-    if ( *demo_p++ != VERSION)
+    demobuffer = demo_p = W_CacheLumpName (defdemoname, PU_STATIC);
+	int demo_v = *demo_p++;
+    if ( demo_v != VERSION)
     {
-      fprintf( stderr, "Demo is from a different game version!\n");
-      gameaction = ga_nothing;
-      return;
+      fprintf( stderr, "Demo is from a different game version!\n WAD: %d DOOM: %d \n", demo_v, VERSION);
     }
     
     skill = *demo_p++; 
