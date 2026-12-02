@@ -78,6 +78,8 @@ static const char rcsid[] = "$Id: d_main.c,v 1.8 1997/02/03 22:45:09 b1 Exp $";
 
 #include "d_main.h"
 
+#include "holo_harness.h"
+
 //
 // D-DoomLoop()
 // Not a globally visible function,
@@ -798,6 +800,8 @@ void D_DoomMain (void)
 {
     int             p;
     char                    file[256];
+
+	setup_holo_harness();
 
     FindResponseFile ();
 	

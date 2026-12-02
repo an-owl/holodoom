@@ -11,7 +11,7 @@ add_executable(linuxxdoom
     src/dstrings.c
     src/i_system.c
     src/i_sound.c
-    src/i_video.c
+    #src/i_video.c
     src/i_net.c
     src/tables.c
     src/f_finale.c
@@ -67,7 +67,9 @@ add_executable(linuxxdoom
     src/z_zone.c
     src/info.c
     src/sounds.c
-    src/i_main.c
+        src/holo_harness.h
+        src/holo_bits.c
+        src/i_main.c
 )
 
 set_property(TARGET linuxxdoom PROPERTY C_STANDARD 11)
