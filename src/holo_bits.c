@@ -149,7 +149,7 @@ struct PixColour
 
 void I_SetPalette(unsigned char* palette)
 {
-    struct PixColour *colors = (struct PixColour*)HOLO_CONFIGURATION.memory_range_ptr + PALETTE_OFFSET;
+    struct PixColour *colors = (struct PixColour*)(HOLO_CONFIGURATION.memory_range_ptr + PALETTE_OFFSET);
 
     int i;
     int c;
